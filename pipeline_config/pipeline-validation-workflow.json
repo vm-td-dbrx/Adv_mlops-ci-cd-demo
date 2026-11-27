@@ -1,27 +1,27 @@
 
 {
-  "name": "Demo Pipeline Validation Workflow with Conditional Execution - 2026-10-08",
+  "name": "Demo Pipeline Validation Workflow with Conditional Execution - 2026-11-27",
   "email_notifications": {
     "on_failure": [
-      "labuser17473903_1791427055@vocareum.com"
+      "labuser15423888_1795806639@vocareum.com"
     ],
     "on_success": [
-      "labuser17473903_1791427055@vocareum.com"
+      "labuser15423888_1795806639@vocareum.com"
     ]
   },
   "tasks": [
     {
       "task_key": "data_cleaning",
       "notebook_task": {
-        "notebook_path": "/Users/labuser17473903_1791427055@vocareum.com/advanced-machine-learning-operations-en_us-1.3.1/Advanced Machine Learning Operations/M02 - Streamlining MLOps with Databricks/2.3 Demo - Pipeline workflow notebooks/01_data_transformation/data_cleaning",
+        "notebook_path": "/Users/labuser15423888_1795806639@vocareum.com/advanced-machine-learning-operations-en_us-1.3.1/Advanced Machine Learning Operations/M02 - Streamlining MLOps with Databricks/2.3 Demo - Pipeline workflow notebooks/01_data_transformation/data_cleaning",
         "source": "WORKSPACE"
       },
-      "existing_cluster_id": "1008-023825-p8ftj4sy",
+      "existing_cluster_id": "1127-191103-y24y2luq",
       "timeout_seconds": 600,
       "run_if": "ALL_SUCCESS",
       "email_notifications": {
         "on_success": [
-          "labuser17473903_1791427055@vocareum.com"
+          "labuser15423888_1795806639@vocareum.com"
         ]
       }
     },
@@ -29,15 +29,15 @@
       "task_key": "data_transformation",
       "depends_on": [{"task_key": "data_cleaning"}],
       "notebook_task": {
-        "notebook_path": "/Users/labuser17473903_1791427055@vocareum.com/advanced-machine-learning-operations-en_us-1.3.1/Advanced Machine Learning Operations/M02 - Streamlining MLOps with Databricks/2.3 Demo - Pipeline workflow notebooks/01_data_transformation/data_transformation",
+        "notebook_path": "/Users/labuser15423888_1795806639@vocareum.com/advanced-machine-learning-operations-en_us-1.3.1/Advanced Machine Learning Operations/M02 - Streamlining MLOps with Databricks/2.3 Demo - Pipeline workflow notebooks/01_data_transformation/data_transformation",
         "source": "WORKSPACE"
       },
-      "existing_cluster_id": "1008-023825-p8ftj4sy",
+      "existing_cluster_id": "1127-191103-y24y2luq",
       "timeout_seconds": 600,
       "run_if": "ALL_SUCCESS",
       "email_notifications": {
         "on_success": [
-          "labuser17473903_1791427055@vocareum.com"
+          "labuser15423888_1795806639@vocareum.com"
         ]
       }
     },
@@ -45,15 +45,15 @@
       "task_key": "feature_engineering",
       "depends_on": [{"task_key": "data_transformation"}],
       "notebook_task": {
-        "notebook_path": "/Users/labuser17473903_1791427055@vocareum.com/advanced-machine-learning-operations-en_us-1.3.1/Advanced Machine Learning Operations/M02 - Streamlining MLOps with Databricks/2.3 Demo - Pipeline workflow notebooks/02_model_training/feature_engineering_incorrect",
+        "notebook_path": "/Users/labuser15423888_1795806639@vocareum.com/advanced-machine-learning-operations-en_us-1.3.1/Advanced Machine Learning Operations/M02 - Streamlining MLOps with Databricks/2.3 Demo - Pipeline workflow notebooks/02_model_training/feature_engineering_incorrect",
         "source": "WORKSPACE"
       },
-      "existing_cluster_id": "1008-023825-p8ftj4sy",
+      "existing_cluster_id": "1127-191103-y24y2luq",
       "timeout_seconds": 600,
       "run_if": "ALL_SUCCESS",
       "email_notifications": {
         "on_success": [
-          "labuser17473903_1791427055@vocareum.com"
+          "labuser15423888_1795806639@vocareum.com"
         ]
       }
     },
@@ -72,10 +72,10 @@
       "task_key": "train_model",
       "depends_on": [{"task_key": "conditional_execution", "outcome": "true"}],
       "notebook_task": {
-        "notebook_path": "/Users/labuser17473903_1791427055@vocareum.com/advanced-machine-learning-operations-en_us-1.3.1/Advanced Machine Learning Operations/M02 - Streamlining MLOps with Databricks/2.3 Demo - Pipeline workflow notebooks/02_model_training/train_model",
+        "notebook_path": "/Users/labuser15423888_1795806639@vocareum.com/advanced-machine-learning-operations-en_us-1.3.1/Advanced Machine Learning Operations/M02 - Streamlining MLOps with Databricks/2.3 Demo - Pipeline workflow notebooks/02_model_training/train_model",
         "source": "WORKSPACE"
       },
-      "existing_cluster_id": "1008-023825-p8ftj4sy",
+      "existing_cluster_id": "1127-191103-y24y2luq",
       "timeout_seconds": 600,
       "run_if": "ALL_SUCCESS",
       "base_parameters": {
@@ -84,7 +84,7 @@
       },
       "email_notifications": {
         "on_success": [
-          "labuser17473903_1791427055@vocareum.com"
+          "labuser15423888_1795806639@vocareum.com"
         ]
       }
     },
@@ -92,13 +92,13 @@
       "task_key": "Task_Failed",
       "depends_on": [{"task_key": "conditional_execution", "outcome": "false"}],
       "spark_python_task": {
-        "python_file": "/Users/labuser17473903_1791427055@vocareum.com/advanced-machine-learning-operations-en_us-1.3.1/Advanced Machine Learning Operations/M02 - Streamlining MLOps with Databricks/2.3 Demo - Pipeline workflow notebooks/02_model_training/task_failed.py",
+        "python_file": "/Users/labuser15423888_1795806639@vocareum.com/advanced-machine-learning-operations-en_us-1.3.1/Advanced Machine Learning Operations/M02 - Streamlining MLOps with Databricks/2.3 Demo - Pipeline workflow notebooks/02_model_training/task_failed.py",
         "parameters": [
           "-e",
           "NonExistentColumn: Column not found in the dataset"
         ]
       },
-      "existing_cluster_id": "1008-023825-p8ftj4sy",
+      "existing_cluster_id": "1127-191103-y24y2luq",
       "timeout_seconds": 0,
       "run_if": "ALL_SUCCESS",
       "email_notifications": {}
@@ -107,15 +107,15 @@
       "task_key": "evaluate_model",
       "depends_on": [{"task_key": "train_model"}],
       "notebook_task": {
-        "notebook_path": "/Users/labuser17473903_1791427055@vocareum.com/advanced-machine-learning-operations-en_us-1.3.1/Advanced Machine Learning Operations/M02 - Streamlining MLOps with Databricks/2.3 Demo - Pipeline workflow notebooks/03_model_evaluation/evaluate_model",
+        "notebook_path": "/Users/labuser15423888_1795806639@vocareum.com/advanced-machine-learning-operations-en_us-1.3.1/Advanced Machine Learning Operations/M02 - Streamlining MLOps with Databricks/2.3 Demo - Pipeline workflow notebooks/03_model_evaluation/evaluate_model",
         "source": "WORKSPACE"
       },
-      "existing_cluster_id": "1008-023825-p8ftj4sy",
+      "existing_cluster_id": "1127-191103-y24y2luq",
       "timeout_seconds": 600,
       "run_if": "ALL_SUCCESS",
       "email_notifications": {
         "on_success": [
-          "labuser17473903_1791427055@vocareum.com"
+          "labuser15423888_1795806639@vocareum.com"
         ]
       }
     },
@@ -123,15 +123,15 @@
       "task_key": "accuracy_check",
       "depends_on": [{"task_key": "evaluate_model"}],
       "notebook_task": {
-        "notebook_path": "/Users/labuser17473903_1791427055@vocareum.com/advanced-machine-learning-operations-en_us-1.3.1/Advanced Machine Learning Operations/M02 - Streamlining MLOps with Databricks/2.3 Demo - Pipeline workflow notebooks/03_model_evaluation/accuracy_check",
+        "notebook_path": "/Users/labuser15423888_1795806639@vocareum.com/advanced-machine-learning-operations-en_us-1.3.1/Advanced Machine Learning Operations/M02 - Streamlining MLOps with Databricks/2.3 Demo - Pipeline workflow notebooks/03_model_evaluation/accuracy_check",
         "source": "WORKSPACE"
       },
-      "existing_cluster_id": "1008-023825-p8ftj4sy",
+      "existing_cluster_id": "1127-191103-y24y2luq",
       "timeout_seconds": 600,
       "run_if": "ALL_SUCCESS",
       "email_notifications": {
         "on_success": [
-          "labuser17473903_1791427055@vocareum.com"
+          "labuser15423888_1795806639@vocareum.com"
         ]
       }
     }
